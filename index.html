@@ -1,0 +1,394 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#183b32">
+    <title>Gestión Económica</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+    <div>
+        <h1>🌿 GESTIÓN ECONÓMICA</h1>
+        <p>Control anual de ingresos y gastos</p>
+    </div>
+    <div class="acciones">
+    <button class="btn btn-light" onclick="exportarDatos()">
+        📥 Exportar JSON
+    </button>
+
+    <button class="btn btn-light" onclick="crearControlImportacion()">
+        📤 Importar JSON
+    </button>
+</div>
+</header>
+
+<nav class="menu">
+    <button class="menu-btn active" data-view="inicio" onclick="mostrarVista('inicio')">
+        🏠 Inicio
+    </button>
+    <button class="menu-btn" data-view="anios" onclick="mostrarVista('anios')">
+        📅 Mis Años
+    </button>
+    <button class="menu-btn" data-view="general" onclick="mostrarVista('general')">
+        📊 Resumen General
+    </button>
+</nav>
+
+<main class="contenedor">
+
+    <!-- INICIO -->
+    <section id="vista-inicio" class="vista">
+        <div class="bienvenida">
+            <h2>Bienvenido</h2>
+            <p>Gestiona tus fichas anuales, notas e información económica.</p>
+            <button class="btn btn-primary" onclick="crearAnio()">
+                + Crear Nuevo Año
+            </button>
+        </div>
+
+        <div class="resumen-cards">
+            <div class="card indicador">
+                <span>Años Registrados</span>
+                <strong id="inicioAnios">0</strong>
+            </div>
+            <div class="card indicador">
+                <span>Ingresos Totales</span>
+                <strong id="inicioIngresos">0,00 €</strong>
+            </div>
+            <div class="card indicador">
+                <span>Gastos Totales</span>
+                <strong id="inicioGastos">0,00 €</strong>
+            </div>
+            <div class="card indicador">
+                <span>Beneficio Totales</span>
+                <strong id="inicioBeneficio">0,00 €</strong>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="titulo-seccion">
+                <h2>Últimos Años</h2>
+                <button class="btn btn-secondary" onclick="mostrarVista('anios')">
+                    Ver Todos
+                </button>
+            </div>
+            <div id="ultimosAnios" class="lista-anios"></div>
+        </div>
+    </section>
+
+    <!-- AÑOS -->
+    <section id="vista-anios" class="vista oculto">
+        <div class="titulo-seccion">
+            <div>
+                <h2>Mis Años</h2>
+                <p>Consulta y administra tus fichas anuales.</p>
+            </div>
+            <button class="btn btn-primary" onclick="crearAnio()">
+                + Crear Año
+            </button>
+        </div>
+
+        <div id="listaAnios" class="lista-anios"></div>
+    </section>
+
+    <!-- FICHA ANUAL -->
+    <section id="vista-ficha" class="vista oculto">
+
+        <div class="titulo-seccion">
+            <div>
+                <button class="btn btn-secondary" onclick="mostrarVista('anios')">
+                    ← Volver a Años
+                </button>
+                <h2 id="tituloFicha">AÑO</h2>
+                <p>Mantenimiento Jardín</p>
+            </div>
+            <div class="acciones">
+                <button class="btn btn-secondary" onclick="exportarFichaPDF()">
+                    📄 PDF
+                </button>
+                <button class="btn btn-danger" onclick="eliminarAnio()">
+                    🗑 Eliminar Año
+                </button>
+            </div>
+        </div>
+
+        <div class="resumen-cards">
+            <div class="card indicador">
+                <span>Ingresos</span>
+                <strong id="fichaIngresos">0,00 €</strong>
+            </div>
+            <div class="card indicador">
+                <span>Gastos</span>
+                <strong id="fichaGastos">0,00 €</strong>
+            </div>
+            <div class="card indicador">
+                <span>Beneficios</span>
+                <strong id="fichaBeneficio">0,00 €</strong>
+            </div>
+            <div class="card indicador">
+                <span>Pendiente de Cobrar</span>
+                <strong id="fichaPendiente">0,00 €</strong>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>Datos de la Ficha</h3>
+            <div class="campo">
+                <label>Nombre o Título</label>
+                <input id="nombreFicha" type="text"
+                       placeholder="MANTENIMIENTO JARDÍN (VALBUENA)"
+                       oninput="actualizarNombreFicha(this.value)">
+            </div>
+        </div>
+
+        <!-- INGRESOS -->
+        <div class="card">
+            <div class="titulo-seccion">
+                <h3>💰 INGRESOS</h3>
+                <button class="btn btn-primary" onclick="anadirMovimiento('ingreso')">
+                    + Añadir Ingreso
+                </button>
+            </div>
+            <div class="tabla-contenedor">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Concepto</th>
+                            <th>Descripción</th>
+                            <th>Cantidad (€)</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody id="tablaIngresos"></tbody>
+                </table>
+            </div>
+            <div class="total-linea">
+                TOTAL INGRESOS: <strong id="totalIngresos">0,00 €</strong>
+            </div>
+        </div>
+
+        <!-- GASTOS -->
+        <div class="card">
+            <div class="titulo-seccion">
+                <h3>🧾 GASTOS Y MATERIALES</h3>
+                <button class="btn btn-primary" onclick="anadirMovimiento('gasto')">
+                    + Añadir Gasto
+                </button>
+            </div>
+            <div class="tabla-contenedor">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Proveedor / Concepto</th>
+                            <th>Descripción</th>
+                            <th>Cantidad (€)</th>
+                            <th>Tickets</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody id="tablaGastos"></tbody>
+                </table>
+            </div>
+            <div class="total-linea">
+                TOTAL GASTOS: <strong id="totalGastos">0,00 €</strong>
+            </div>
+        </div>
+
+        <!-- PAGOS -->
+        <div class="card">
+            <div class="titulo-seccion">
+                <h3>💳 PAGOS REALIZADOS</h3>
+                <button class="btn btn-primary" onclick="anadirPago()">
+                    + Añadir Pago
+                </button>
+            </div>
+            <div class="tabla-contenedor">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Fecha</th>
+                            <th>Forma de Pago</th>
+                            <th>Cantidad (€)</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody id="tablaPagos"></tbody>
+                </table>
+            </div>
+            <div class="total-linea">
+                TOTAL PAGADO: <strong id="totalPagado">0,00 €</strong>
+            </div>
+
+            <div class="pendiente">
+                <span>IMPORTE PENDIENTE DE COBRAR</span>
+                <strong id="pendienteDetalle">0,00 €</strong>
+            </div>
+        </div>
+
+        <!-- NOTAS -->
+        <div class="card">
+            <div class="titulo-seccion">
+                <div>
+                    <h3>📝 MIS NOTAS</h3>
+                    <p>Notas y trabajos adicionales de este año.</p>
+                </div>
+                <button class="btn btn-primary" onclick="crearNota()">
+                    + Crear Nota
+                </button>
+            </div>
+            <div id="listaNotas" class="lista-notas"></div>
+        </div>
+
+    </section>
+
+    <!-- EDITOR DE NOTA -->
+    <section id="vista-nota" class="vista oculto">
+
+        <div class="titulo-seccion">
+            <div>
+                <button class="btn btn-secondary" onclick="volverAFicha()">
+                    ← Volver a Ficha
+                </button>
+                <h2 id="tituloEditorNota">Nueva Nota</h2>
+            </div>
+            <button class="btn btn-danger" onclick="eliminarNota()">
+                🗑 Eliminar Nota
+            </button>
+        </div>
+
+        <div class="card">
+            <div class="form-grid">
+                <div class="campo">
+                    <label>Título de la Nota</label>
+                    <input id="notaTitulo" type="text"
+                           placeholder="Ej. Trabajos primer trimestre">
+                </div>
+                <div class="campo">
+                    <label>Fecha</label>
+                    <input id="notaFecha" type="date">
+                </div>
+                <div class="campo">
+                    <label>Trimestre</label>
+                    <select id="notaTrimestre">
+                        <option value="">Sin asignar</option>
+                        <option>1.º Trimestre</option>
+                        <option>2.º Trimestre</option>
+                        <option>3.º Trimestre</option>
+                        <option>4.º Trimestre</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="titulo-seccion">
+                <h3>Conceptos y Cantidades</h3>
+                <button class="btn btn-primary" onclick="anadirLineaNota()">
+                    + Añadir concepto
+                </button>
+            </div>
+
+            <div class="tabla-contenedor">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Concepto / Descripción</th>
+                            <th>Cantidad (€)</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody id="tablaNota"></tbody>
+                </table>
+            </div>
+
+            <div class="total-linea">
+                TOTAL NOTA: <strong id="totalNota">0,00 €</strong>
+            </div>
+
+            <div class="campo">
+                <label>Observaciones</label>
+                <textarea id="notaObservaciones" rows="4"
+                          placeholder="Observaciones adicionales..."></textarea>
+            </div>
+
+            <div class="acciones acciones-final">
+                <button class="btn btn-primary" onclick="guardarNota()">
+                    💾 Guardar nota
+                </button>
+                <button class="btn btn-secondary" onclick="exportarNotaPDF()">
+                    📄 Exportar PDF
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- GENERAL -->
+    <section id="vista-general" class="vista oculto">
+        <div class="titulo-seccion">
+            <div>
+                <h2>📊 RESUMEN GENERAL</h2>
+                <p>Resultados económicos de todos los años.</p>
+            </div>
+            <button class="btn btn-secondary" onclick="exportarGeneralPDF()">
+                📄 PDF
+            </button>
+        </div>
+
+        <div class="resumen-cards">
+            <div class="card indicador">
+                <span>Ingresos Acumulados</span>
+                <strong id="generalIngresos">0,00 €</strong>
+            </div>
+            <div class="card indicador">
+                <span>Gastos Acumulados</span>
+                <strong id="generalGastos">0,00 €</strong>
+            </div>
+
+            <div class="card indicador">
+            <span>Costes Totales</span>
+            <strong id="generalCostesTotales">0,00 €</strong>
+            </div>
+
+            <div class="card indicador">
+                <span>Beneficio Acumulados</span>
+                <strong id="generalBeneficio">0,00 €</strong>
+            </div>
+            <div class="card indicador">
+                <span>Pendiente de Cobrar</span>
+                <strong id="generalPendiente">0,00 €</strong>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>Resumen por Años</h3>
+            <div class="tabla-contenedor">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Año</th>
+                            <th>Ingresos</th>
+                            <th>Gastos</th>
+                            <th>Beneficio</th>
+                            <th>Pendiente</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody id="tablaGeneral"></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    Gestión Económica · Datos guardados en este dispositivo
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
