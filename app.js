@@ -111,7 +111,7 @@ function pendiente(a) {
 }
 
 function beneficio(a) {
-    return totalIngresos(a) - totalGastos(a);
+    return totalIngresos(a);
 }
 
 /* =========================================
@@ -427,7 +427,7 @@ function actualizarTotalesFicha() {
     const ingresos = totalIngresos(a);
     const gastos = totalGastos(a);
     const pagos = totalPagos(a);
-    const beneficioTotal = ingresos - gastos;
+    const beneficioTotal = ingresos;
     const pendienteTotal = pendiente(a);
 
     document.getElementById("totalIngresos").textContent = formatoEuro(ingresos);
@@ -700,7 +700,7 @@ function actualizarInicio() {
     document.getElementById("inicioAnios").textContent = datos.anios.length;
     document.getElementById("inicioIngresos").textContent = formatoEuro(g.ingresos);
     document.getElementById("inicioGastos").textContent = formatoEuro(g.gastos);
-   document.getElementById("inicioBeneficio").textContent = formatoEuro(g.ingresos);
+    document.getElementById("inicioBeneficio").textContent = formatoEuro(g.ingresos);
 
     const contenedor = document.getElementById("ultimosAnios");
 
@@ -911,7 +911,7 @@ function exportarGeneralPDF() {
         <div class="resumen">
             <div>Ingresos<br><strong>${formatoEuro(g.ingresos)}</strong></div>
             <div>Gastos<br><strong>${formatoEuro(g.gastos)}</strong></div>
-            <div>Beneficio<br><strong>${formatoEuro(g.ingresos - g.gastos)}</strong></div>
+            <div>Beneficio<br><strong>${formatoEuro(g.ingresos)}</strong></div>
             <div>Pendiente<br><strong>${formatoEuro(g.pendiente)}</strong></div>
         </div>
         <h2>RESUMEN POR AÑOS</h2>
