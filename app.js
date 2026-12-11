@@ -989,3 +989,8 @@ function crearControlImportacion() {
     input.click();
 }
 
+/* =========================================
+   INICIALIZAR APLICACIÓN AL ARRANCAR
+========================================= */
+
+mostrarVista("inicio");
