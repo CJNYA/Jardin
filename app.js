@@ -225,7 +225,7 @@ function actualizarListaAnios() {
             <h3>📅 ${a.ano}</h3>
             <p>Ingresos: <strong>${formatoEuro(totalIngresos(a))}</strong></p>
             <p>Gastos: ${formatoEuro(totalGastos(a))}</p>
-            <p>Beneficio: ${formatoEuro(beneficio(a))}</p>
+            <p>Beneficios: ${formatoEuro(beneficio(a))}</p>
             <p>Notas: ${a.notas.length}</p>
         </div>
     `).join("");
@@ -718,7 +718,7 @@ function actualizarInicio() {
             <h3>📅 ${a.ano}</h3>
             <p>Ingresos: <strong>${formatoEuro(totalIngresos(a))}</strong></p>
             <p>Gastos: ${formatoEuro(totalGastos(a))}</p>
-            <p>Beneficio: ${formatoEuro(beneficio(a))}</p>
+            <p>Beneficios: ${formatoEuro(beneficio(a))}</p>
         </div>
     `).join("");
 }
@@ -841,7 +841,7 @@ function exportarFichaPDF() {
         <div class="resumen">
             <div>Ingresos<br><strong>${formatoEuro(totalIngresos(a))}</strong></div>
             <div>Gastos<br><strong>${formatoEuro(totalGastos(a))}</strong></div>
-            <div>Beneficio<br><strong>${formatoEuro(beneficio(a))}</strong></div>
+            <div>Beneficios<br><strong>${formatoEuro(beneficio(a))}</strong></div>
             <div>Pendiente<br><strong>${formatoEuro(pendiente(a))}</strong></div>
         </div>
 
@@ -911,7 +911,7 @@ function exportarGeneralPDF() {
         <div class="resumen">
             <div>Ingresos<br><strong>${formatoEuro(g.ingresos)}</strong></div>
             <div>Gastos<br><strong>${formatoEuro(g.gastos)}</strong></div>
-            <div>Beneficio<br><strong>${formatoEuro(g.ingresos)}</strong></div>
+            <div>Beneficios<br><strong>${formatoEuro(g.ingresos)}</strong></div>
             <div>Pendiente<br><strong>${formatoEuro(g.pendiente)}</strong></div>
         </div>
         <h2>RESUMEN POR AÑOS</h2>
