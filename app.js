@@ -107,7 +107,7 @@ function totalPagos(a) {
 }
 
 function pendiente(a) {
-    return totalIngresos(a) - totalPagos(a);
+    return totalIngresos(a) + totalGastos(a) - totalPagos(a);
 }
 
 function beneficio(a) {
